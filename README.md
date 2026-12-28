@@ -234,7 +234,7 @@ Gresbase does not run its own certificate authority. Terminate TLS one of two wa
 ### 6. Admin Dashboard
 
 Built with:
-- **Next.js 14** (App Router)
+- **Next.js 16** (App Router)
 - **Tailwind CSS** (dark-mode-first)
 - **shadcn/ui** components
 - **Framer Motion** animations
@@ -311,7 +311,7 @@ Configuration via `gresbase.yaml`, environment variables, or CLI flags:
 - `cobra`, CLI framework
 
 ### Frontend (TypeScript)
-- `Next.js 14`, React framework
+- `Next.js 16`, React framework
 - `Tailwind CSS`, utility-first CSS
 - `shadcn/ui`, component library
 - `Framer Motion`, animations

@@ -73,6 +73,26 @@ func ServeFallback(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte(FallbackUI))
 }
 
+// openFile opens a regular file. A directory counts as missing, because the
+// Next.js export writes a collections/ folder next to collections.html and
+// /collections has to serve the page.
+func openFile(fsys http.FileSystem, name string) (http.File, error) {
+	f, err := fsys.Open(name)
+	if err != nil {
+		return nil, err
+	}
+	stat, err := f.Stat()
+	if err != nil {
+		f.Close()
+		return nil, err
+	}
+	if stat.IsDir() {
+		f.Close()
+		return nil, fs.ErrNotExist
+	}
+	return f, nil
+}
+
 func spaHandler(fsys http.FileSystem) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		path := filepath.Clean(r.URL.Path)
@@ -83,11 +103,11 @@ func spaHandler(fsys http.FileSystem) http.Handler {
 		}
 
 		// Try the exact path first
-		f, err := fsys.Open(strings.TrimPrefix(path, "/"))
+		f, err := openFile(fsys, strings.TrimPrefix(path, "/"))
 		if err != nil {
 			// Try adding .html for SPA routes (Next.js static export)
 			if !strings.HasSuffix(path, ".html") && filepath.Ext(path) == "" {
-				f, err = fsys.Open(strings.TrimPrefix(path, "/") + ".html")
+				f, err = openFile(fsys, strings.TrimPrefix(path, "/")+".html")
 				if err == nil {
 					path = path + ".html"
 					goto serve

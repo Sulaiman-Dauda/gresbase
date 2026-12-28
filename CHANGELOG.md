@@ -20,6 +20,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   IPs/CIDRs (internal services, uptime probes, CI) from auth-endpoint rate
   limiting. CIDR-aware.
 
+### Fixed
+
+- **Dashboard pages load directly on a Next.js 16 build.** The embedded file
+  server now serves `/collections`, `/users` and the other pages when the export
+  also has a folder of the same name.
+
+### Security
+
+- **Dashboard moved to Next.js 16 and React 19**, which clears the open Next.js
+  advisories. Working on the dashboard now needs ESLint 9 and `npm run lint`
+  calls `eslint` directly.
+
 ## [1.0.0] - 2026-06-12
 
 First stable release. Gresbase is a single-binary, self-hosted backend platform
