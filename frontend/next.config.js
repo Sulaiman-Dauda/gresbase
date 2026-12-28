@@ -17,6 +17,11 @@ const nextConfig = {
   trailingSlash: false,
 
   transpilePackages: [],
+
+  // Stop `next dev` writing its own AGENTS.md into this folder. The repo
+  // already has one at the root.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 }
 
 // In dev, proxy /api and /uploads to the Go backend so credentials/cookies work
